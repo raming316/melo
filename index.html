@@ -370,7 +370,7 @@ footer a{text-decoration:none}
 <section class="sec alt" id="album">
   <div class="wrap">
     <div class="head"><h2>ALBUM</h2><span class="jp">アルバム · 노래</span></div>
-    <p class="lead">가사는 전부 일본어. 노래하는 사람은 멜로 한 명. 13곡 전부 여기서 들을 수 있어요. 01~10은 관계의 노래, 11~13은 「디스토션」 쪽으로 기운 밤의 노래예요.</p>
+    <p class="lead">가사는 전부 일본어. 노래하는 사람은 멜로 한 명. 13곡 전부 여기서 들을 수 있어요. 01~10은 관계의 노래, 11~13은 「디스토션」 쪽으로 기운 밤의 노래예요. 곡 제목을 누르면 가사와 한국어 뜻이 펼쳐져요.</p>
     <div class="album">
       <div class="cover"><img id="coverImg" src="img/album/01.webp" alt="앨범 커버"><div class="lbl"><small>NOW</small><span id="coverNm">メロメロピエロ</span></div></div>
       <ol class="tracks" id="tracks"></ol>
@@ -515,9 +515,10 @@ footer a{text-decoration:none}
 </footer>
 <button class="toTop" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="맨 위로">↑</button>
 
+<script src="lyrics.js"></script>
 <script>
-const LUNA_URL = "";   // 작품 주소가 생기면 넣는다
-const EDEN_URL = "";
+const LUNA_URL = "https://lunatalk.chat/character/detail/76846";   // 2026-12-26 등록(공개 전엔 제작자만 열림)
+const EDEN_URL = "https://www.eden-chat.com/works/c92176e8-f3d0-4571-bc17-624ed15e8d50";
 const TRACKS = [
   {n:1,  jp:"メロメロピエロ",       ko:"멜로멜로 피에로",     file:"audio/01.mp3", cover:"img/album/01.webp"},
   {n:2,  jp:"テストトーン",         ko:"테스트 톤",           file:"audio/02.mp3", cover:"img/album/02.webp"},
@@ -565,7 +566,8 @@ if(!['all','one','off'].includes(rep)) rep='all';
 const fmt=s=>isFinite(s)&&s>=0?`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`:'0:00';
 const ico=(svg,id)=>svg.innerHTML=`<use href="#${id}"/>`;
 // 목록 두 벌
-ol.innerHTML=TRACKS.map((t,i)=>`<li class="${t.file?'':'lock'}${t.dx?' dx':''}" data-i="${i}"><span class="no">${String(t.n).padStart(2,'0')}</span><span class="nm">${t.jp}<small>${t.ko}${t.file?'':' · 준비 중'}</small></span><button class="play" aria-label="${t.file?'재생':'준비 중'}" ${t.file?'':'disabled'}><svg width="14" height="14"><use href="#${t.file?'i-play':'i-soon'}"/></svg></button></li>`).join('');
+const LY=window.LYRICS||{}, esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+ol.innerHTML=TRACKS.map((t,i)=>{ const l=LY[t.n]; return `<li class="${t.file?'':'lock'}${t.dx?' dx':''}" data-i="${i}"><span class="no">${String(t.n).padStart(2,'0')}</span><span class="nm">${t.jp}<small>${t.ko}${t.file?'':' · 준비 중'}${l?' · <u>가사</u>':''}</small></span><button class="play" aria-label="${t.file?'재생':'준비 중'}" ${t.file?'':'disabled'}><svg width="14" height="14"><use href="#${t.file?'i-play':'i-soon'}"/></svg></button>${l?`<div class="ly">${esc(l.jp)}${l.ko?`<div class="ko">${esc(l.ko)}</div>`:''}</div>`:''}</li>`; }).join('');
 mpList.innerHTML=TRACKS.map((t,i)=>`<li class="${t.file?'':'lock'}${t.dx?' dx':''}"><button type="button" data-i="${i}" ${t.file?'':'disabled'}><span class="n">${String(t.n).padStart(2,'0')}</span><span class="t"><b>${t.jp}</b><small>${t.ko}</small></span><span class="d" id="mpD${i}">${t.file?'—':'준비 중'}</span></button></li>`).join('');
 $('mpHint').hidden=PLAYABLE.length===TRACKS.length;
 TRACKS.forEach((t,i)=>{ if(!t.file) return; const a=new Audio(); a.preload='metadata'; a.addEventListener('loadedmetadata',()=>{$('mpD'+i).textContent=fmt(a.duration); if(i===trk)$('mpDur').textContent=fmt(a.duration)}); a.src=t.file; });
@@ -599,7 +601,7 @@ mpVol.oninput=()=>{ vol=mpVol.value/100; muted=false; applyVol(); lsSet('melo_vo
 $('mpMute').onclick=()=>{ if(vol===0){vol=.5;muted=false} else muted=!muted; applyVol(); lsSet('melo_vol',String(vol)); lsSet('melo_mute',muted?'1':'0'); };
 function tap(i){ if(!TRACKS[i].file) return; if(i===trk&&au.src){ if(au.paused) playMusic(); else au.pause(); } else load(i,true); }
 mpList.addEventListener('click',e=>{ const b=e.target.closest('button[data-i]'); if(b) tap(+b.dataset.i); });
-ol.addEventListener('click',e=>{ const li=e.target.closest('li'); if(!li) return; const i=+li.dataset.i; if(e.target.closest('.play')) tap(i); else { $('coverImg').src=TRACKS[i].cover; $('coverNm').textContent=TRACKS[i].jp; } });
+ol.addEventListener('click',e=>{ const li=e.target.closest('li'); if(!li) return; const i=+li.dataset.i; if(e.target.closest('.play')) tap(i); else if(e.target.closest('.ly')) return; else { $('coverImg').src=TRACKS[i].cover; $('coverNm').textContent=TRACKS[i].jp; if(li.querySelector('.ly')) li.classList.toggle('open'); } });
 function togglePanel(open){ const o=open===undefined?mp.hidden:open; mp.hidden=!o; fab.setAttribute('aria-expanded',String(o)); fab.setAttribute('aria-label',o?'재생 목록 닫기':'재생 목록 열기'); }
 fab.onclick=()=>togglePanel(); $('mpClose').onclick=()=>togglePanel(false);
 ttl.onclick=()=>$('mpPlay').onclick(); ttl.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); ttl.onclick(); } };
