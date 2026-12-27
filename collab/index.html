@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MELO × 세최딸 — 멜로 콜라보 페이지</title>
+<meta name="description" content="가상 가수 멜로가 「[세최딸] 세계관 최강의 딸들은 당신만 바라본다」에 콜라보로 들어갑니다. 콜라보 곡 2편과 가사, 이야기.">
+<meta name="theme-color" content="#15090d">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ramingpresent.com/melo/collab/">
+<meta property="og:title" content="MELO × 세최딸 — 멜로 콜라보">
+<meta property="og:description" content="마도 수정구에 깃든 전뇌세계의 가희. 콜라보 곡 2편 · 가사 · 이야기.">
+<meta property="og:image" content="https://ramingpresent.com/melo/collab/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* 본편의 연회색 · 바이올렛을 뒤집은 콜라보 팔레트 */
+  --bg:#15090d; --bg2:#22101a; --ink:#f4e9ec; --ink2:#d9c6cc; --mute:#a28a93;
+  --ac:#c8102e; --ac2:#ff5c7a; --cy:#d9a441; --pink:#ff9fb2; --white:#2a1420; --sh:#000;
+  --disp:'Archivo Black','Zen Kaku Gothic New','Noto Sans KR',sans-serif;
+  --sans:'Zen Kaku Gothic New','Noto Sans KR','Helvetica Neue',Arial,sans-serif;
+  --stripe:repeating-linear-gradient(135deg,var(--ac) 0 6px,transparent 6px 14px);
+  /* 회로 대신 수정구 파문 + 마력석 결정 */
+  --orb:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%23c8102e' stroke-opacity='.32' stroke-width='1.2'%3E%3Ccircle cx='70' cy='70' r='18'/%3E%3Ccircle cx='70' cy='70' r='34'/%3E%3Ccircle cx='70' cy='70' r='52'/%3E%3Cpath d='M18 18l6 10-6 10-6-10zM122 110l6 10-6 10-6-10z'/%3E%3C/g%3E%3Cg fill='%23d9a441' fill-opacity='.45'%3E%3Ccircle cx='70' cy='70' r='2.2'/%3E%3Ccircle cx='18' cy='28' r='1.6'/%3E%3Ccircle cx='122' cy='120' r='1.6'/%3E%3C/g%3E%3C/svg%3E");
+  --dots:radial-gradient(circle,rgba(244,233,236,.35) 1.1px,transparent 1.2px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.75;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+body:before,body:after{content:"";position:fixed;top:0;bottom:0;width:10px;background:var(--stripe);z-index:50;pointer-events:none}
+body:before{left:0}body:after{right:0}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--cy);outline-offset:3px}
+h1,h2,h3,h4{margin:0;line-height:1.1}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+.disp{font-family:var(--disp);font-weight:400;letter-spacing:-.01em;text-transform:uppercase}
+.tag{display:inline-block;font-size:12px;letter-spacing:.22em;font-weight:700;color:var(--ac2)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border:2px solid var(--ink);background:var(--ac);color:#fff;font-weight:700;text-decoration:none;letter-spacing:.08em;transition:transform .12s,background .12s}
+.btn:hover{transform:translateY(-2px);background:var(--ink);color:var(--bg)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--bg)}
+.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+
+/* 들어올 때 걷히는 붉은 막 (?from=melo 일 때만) */
+.veil{position:fixed;inset:0;z-index:100;background:var(--ac);pointer-events:none;opacity:0;display:none}
+.veil.on{display:block;opacity:1;animation:veilOut .55s .05s ease forwards}
+@keyframes veilOut{to{opacity:0;transform:translateY(-100%)}}
+.wipe{position:fixed;inset:0;z-index:100;background:#d8d6e3;transform:translateY(-101%);pointer-events:none}
+.wipe.on{animation:wipeIn .55s cubic-bezier(.7,0,.3,1) forwards}
+@keyframes wipeIn{to{transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.veil.on,.wipe.on{animation:none;display:none}}
+
+/* 머리 */
+.top{position:sticky;top:0;z-index:40;background:rgba(21,9,13,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.top .wrap{display:flex;align-items:center;gap:18px;height:72px}
+.top .soc{display:flex;gap:10px}
+.top .soc a{width:36px;height:36px;display:grid;place-items:center;border:2px solid var(--ink);border-radius:8px;text-decoration:none;font-weight:900;font-size:13px;background:var(--bg2)}
+.top .soc a:hover{background:var(--ink);color:var(--bg)}
+.logo{margin:0 auto;text-decoration:none;display:flex;flex-direction:column;align-items:center;line-height:1}
+.logo b{font-family:var(--disp);font-size:22px;letter-spacing:.04em}
+.logo b em{font-style:normal;color:var(--ac2)}
+.logo small{font-size:10px;letter-spacing:.4em;color:var(--mute);font-weight:700}
+.menu{width:54px;height:92px;border-radius:999px;background:var(--ac);color:#fff;border:0;display:grid;place-items:center;position:fixed;right:22px;top:18px;z-index:60;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+.menu span{display:block;width:22px;height:3px;background:#fff;margin:3px 0;transition:.2s}
+.menu[aria-expanded=true] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.menu[aria-expanded=true] span:nth-child(2){opacity:0}
+.menu[aria-expanded=true] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.drawer{position:fixed;inset:0;z-index:55;background:rgba(200,16,46,.96);color:#fff;display:none;padding:110px 28px 40px;overflow:auto}
+.drawer[open]{display:block}
+.drawer a{display:block;text-decoration:none;font-family:var(--disp);font-size:clamp(30px,6vw,56px);line-height:1.15;color:#fff}
+.drawer a small{display:block;font-family:var(--sans);font-size:13px;letter-spacing:.3em;color:#ffd6de;margin-bottom:14px}
+.drawer a:hover{color:var(--cy)}
+
+/* KV */
+.kv{position:relative;overflow:hidden;padding:30px 0 0;min-height:88vh;background:var(--bg)}
+.kv .circ{position:absolute;inset:0;background:var(--orb);background-size:140px 140px;opacity:.6;pointer-events:none;mask-image:linear-gradient(180deg,transparent,#000 20%,#000 80%,transparent)}
+.kv .wrap{position:relative;z-index:2}
+.kv .line{display:flex;align-items:center;gap:10px;margin-bottom:28px}
+.kv .line i{flex:1;height:2px;background:var(--ink)}
+.kv .line b{font-size:12px;letter-spacing:.4em}
+.kv .title{font-family:var(--disp);font-size:clamp(56px,13.5vw,170px);line-height:.88;letter-spacing:-.03em;color:var(--ink);position:relative;z-index:3}
+.kv .title .x{color:var(--ac);font-size:.6em;vertical-align:middle;margin:0 .08em}
+.kv .title .k{display:block;font-family:var(--sans);font-weight:900;font-size:.3em;letter-spacing:.02em;margin-top:.25em;color:var(--ac2);max-width:13em;line-height:1.15}
+.kv .spec{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;margin-top:18px;max-width:560px;position:relative;z-index:3}
+.kv .spec div{border-top:2px solid var(--ink);padding-top:8px}
+.kv .spec b{display:block;font-family:var(--disp);font-size:clamp(18px,2.6vw,28px);line-height:1}
+.kv .spec small{display:block;font-size:12px;letter-spacing:.2em;color:var(--mute);font-weight:700;margin-top:4px}
+.kv .panel{position:absolute;right:-6%;bottom:0;width:min(62vw,720px);aspect-ratio:1/1.1;background:var(--ac);border-radius:56px 56px 0 0;overflow:visible}
+.kv .panel:before{content:"";position:absolute;inset:0;background:var(--orb);background-size:160px 160px;opacity:.35;filter:brightness(3);border-radius:inherit}
+.kv .panel:after{content:"";position:absolute;left:30px;top:40px;width:160px;height:60px;background:var(--dots);background-size:14px 14px;opacity:.5}
+.kv .her{position:absolute;right:2%;top:17%;width:min(42vw,540px);z-index:2;transform:rotate(-2deg);box-shadow:14px 14px 0 var(--ac),0 24px 40px rgba(0,0,0,.6);border:3px solid var(--ink);background:var(--bg2);pointer-events:none}
+.kv .her img{width:100%;display:block}
+.kv .wave{position:absolute;left:10%;bottom:12%;display:flex;gap:4px;align-items:flex-end;height:60px;opacity:.55;z-index:1}
+.kv .wave i{width:5px;background:var(--ac2);border-radius:3px;animation:wv 1.3s ease-in-out infinite}
+@keyframes wv{0%,100%{height:12px}50%{height:58px}}
+.kv .wave i:nth-child(2n){animation-delay:.15s}.kv .wave i:nth-child(3n){animation-delay:.3s}.kv .wave i:nth-child(5n){animation-delay:.45s}
+.kv .big{position:absolute;left:0;right:0;bottom:0;font-family:var(--disp);font-size:clamp(90px,24vw,340px);line-height:.8;color:transparent;-webkit-text-stroke:2px rgba(244,233,236,.16);letter-spacing:-.04em;white-space:nowrap;pointer-events:none;z-index:0;transform:translateY(14%)}
+@media(max-width:1240px){ .kv .her{width:min(36vw,440px);top:16%;right:3%} }
+@media(max-width:860px){
+  .kv{min-height:auto;padding-bottom:0}
+  .kv .panel{position:relative;right:auto;margin:26px -28px 0;width:calc(100% + 56px);aspect-ratio:1/1.05;border-radius:40px 40px 0 0}
+  .kv .her{position:relative;right:auto;top:auto;transform:none;width:min(92vw,560px);margin:-40px auto 0;box-shadow:10px 10px 0 var(--ac)}
+  .kv .spec{max-width:none}
+}
+
+/* 바로 가기 */
+.links{background:var(--bg2);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.links .grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.links a{display:flex;align-items:center;justify-content:center;gap:10px;padding:26px 10px;text-decoration:none;font-weight:900;letter-spacing:.1em;font-size:15px;border-right:2px solid var(--ink);transition:background .12s}
+.links a:last-child{border-right:0}
+.links a:hover{background:var(--ac);color:#fff}
+.links a i{font-style:normal;width:22px;height:22px;border:2px solid currentColor;border-radius:6px;display:grid;place-items:center;font-size:11px}
+@media(max-width:760px){.links .grid{grid-template-columns:1fr 1fr}.links a:nth-child(2){border-right:0}.links a:nth-child(-n+2){border-bottom:2px solid var(--ink)}}
+
+/* 섹션 공통 */
+.sec{padding:100px 0}
+.sec.alt{background:var(--bg2)}
+.head{display:flex;align-items:flex-end;gap:22px;margin-bottom:46px;flex-wrap:wrap}
+.head h2{font-family:var(--disp);font-size:clamp(40px,7vw,84px);line-height:.95;letter-spacing:-.02em}
+.head .jp{font-size:14px;letter-spacing:.3em;font-weight:700;color:var(--mute);padding-bottom:10px}
+.lead{max-width:720px;color:var(--ink2);font-size:17px;margin:0 0 28px}
+.note{border:1px dashed var(--mute);padding:12px 16px;font-size:13.5px;color:var(--mute);max-width:720px}
+
+/* 노래 */
+.album{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:40px;align-items:start}
+.cover{position:relative;border:2px solid var(--ink);background:var(--white);box-shadow:10px 10px 0 var(--sh);aspect-ratio:1;overflow:hidden}
+.cover img{width:100%;height:100%;object-fit:cover}
+.cover .lbl{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.78);color:#fff;padding:12px 16px;font-weight:700;letter-spacing:.06em;font-size:14px}
+.cover .lbl small{display:block;color:var(--pink);font-size:11px;letter-spacing:.3em}
+.tracks{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.tracks li{border-bottom:2px solid var(--ink);display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:center;padding:14px 6px}
+.tracks .no{font-family:var(--disp);font-size:22px;color:var(--ac2)}
+.tracks .nm{font-weight:900;font-size:17px;line-height:1.3}
+.tracks .nm small{display:block;font-weight:500;color:var(--mute);font-size:12.5px;letter-spacing:.06em}
+.tracks .desc{grid-column:2/-1;margin:-6px 0 2px;font-size:13.5px;color:var(--ink2)}
+.tracks .play{width:42px;height:42px;border-radius:50%;border:2px solid var(--ink);background:transparent;display:grid;place-items:center;font-size:14px}
+.tracks .play:hover{background:var(--ink);color:var(--bg)}
+.tracks li.on .play{background:var(--ac);border-color:var(--ac);color:#fff}
+.tracks li.lock{opacity:.6}
+.tracks li.lock .play{border-style:dashed}
+.tracks .ly{grid-column:1/-1;display:none;padding:10px 8px 6px;font-size:14px;color:var(--ink2);white-space:pre-wrap;line-height:1.8;border-top:1px dashed rgba(244,233,236,.3)}
+.tracks li.open .ly{display:block}
+.tracks .ly .ko{color:var(--mute);font-size:13px;margin-top:12px}
+.tracks .ly .pair{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+@media(max-width:700px){.tracks .ly .pair{grid-template-columns:1fr}.tracks .ly .pair .ko{margin-top:4px}}
+/* 재생 배너 + 패널 (본편 엔진과 같음, 색만 다름) */
+.mpfab{position:fixed;left:22px;bottom:22px;z-index:45;width:66px;height:66px;border-radius:50%;border:3px solid var(--ink);background:var(--white);padding:0;overflow:hidden;box-shadow:0 8px 22px rgba(0,0,0,.5);display:grid;place-items:center}
+.mpfab img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.mpfab .disc{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,var(--bg) 0 9px,transparent 10px),repeating-radial-gradient(circle,rgba(255,255,255,.18) 0 2px,transparent 2px 5px);opacity:.55}
+.mpfab.on img,.mpfab.on .disc{animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.mpfab .eq{position:absolute;right:-4px;bottom:-4px;width:26px;height:26px;border-radius:50%;background:var(--ac);border:2px solid var(--ink);display:grid;place-items:center}
+.mpfab .eq svg{width:14px;height:14px}
+.mpfab.on .eq svg rect{animation:eqb .9s ease-in-out infinite}
+.mpfab.on .eq svg rect:nth-child(2){animation-delay:.2s}.mpfab.on .eq svg rect:nth-child(3){animation-delay:.4s}
+@keyframes eqb{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+.mpfab .eq svg rect{transform-origin:50% 100%;transform:scaleY(.5)}
+.mpttl{position:fixed;left:98px;bottom:36px;z-index:45;background:var(--ac);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:.04em;padding:7px 12px 7px 14px;border-radius:999px;max-width:min(52vw,320px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.45)}
+.mpttl.off{background:var(--bg2);color:var(--ink);border:2px solid var(--ink)}
+.mp{position:fixed;left:22px;bottom:100px;z-index:46;width:min(92vw,380px);background:var(--white);border:3px solid var(--ink);box-shadow:12px 12px 0 var(--sh);color:var(--ink);overflow:hidden}
+.mp[hidden]{display:none}
+.mp .hd{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--ac);color:#fff}
+.mp .hd b{font-family:var(--disp);font-size:13px;letter-spacing:.14em}
+.mp .hd small{font-size:11px;color:#ffd6de;letter-spacing:.2em}
+.mp .hd button{margin-left:auto;background:transparent;border:0;color:#fff;width:30px;height:30px;display:grid;place-items:center}
+.mp .hd button svg,.mp .hd>svg{width:16px;height:16px}
+.mp .now{display:grid;grid-template-columns:72px 1fr;gap:12px;padding:14px 14px 6px;align-items:center}
+.mp .now img{width:72px;height:72px;object-fit:cover;border:2px solid var(--ink)}
+.mp .now b{display:block;font-size:16px;line-height:1.25}
+.mp .now small{display:block;font-size:12px;color:var(--mute);letter-spacing:.05em;margin-top:2px}
+.mp .seek{display:grid;grid-template-columns:38px 1fr 38px;gap:8px;align-items:center;padding:4px 14px 0;font-size:11px;font-variant-numeric:tabular-nums;color:var(--mute)}
+.mp .seek span:last-child{text-align:right}
+.mp input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--ac2) var(--p,0%),#4a2535 var(--p,0%));outline:none;margin:0}
+.mp input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--ink);border:3px solid var(--ac);cursor:pointer}
+.mp input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--ink);border:3px solid var(--ac);cursor:pointer}
+.mp .ctl{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 10px 4px}
+.mp .ctl button{background:transparent;border:2px solid transparent;border-radius:50%;width:40px;height:40px;display:grid;place-items:center;color:var(--ink);position:relative}
+.mp .ctl button:hover{border-color:var(--ink)}
+.mp .ctl button svg{width:20px;height:20px}
+.mp .ctl button.big{width:52px;height:52px;background:var(--ac);color:#fff;border-color:var(--ac)}
+.mp .ctl button.big:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mp .ctl button.big svg{width:24px;height:24px}
+.mp .ctl button[aria-pressed=true]{color:var(--ac2);border-color:var(--ac2)}
+.mp .ctl button .one{display:none;position:absolute;right:2px;bottom:2px;width:13px;height:13px;border-radius:50%;background:var(--ac2);color:#000;font-size:9px;font-weight:900;font-style:normal;line-height:13px;text-align:center}
+.mp .ctl button.isone .one{display:block}
+.mp .vol{display:grid;grid-template-columns:30px 1fr 38px;gap:8px;align-items:center;padding:4px 14px 10px;font-size:11px;color:var(--mute);font-variant-numeric:tabular-nums}
+.mp .vol button{background:transparent;border:0;width:30px;height:30px;display:grid;place-items:center;color:var(--ink)}
+.mp .vol svg{width:20px;height:20px}
+.mp .vol span{text-align:right}
+.mp ol{list-style:none;margin:0;padding:0;max-height:min(36vh,260px);overflow:auto;border-top:2px solid var(--ink)}
+.mp ol li button{width:100%;display:grid;grid-template-columns:30px 1fr 42px;gap:8px;align-items:center;text-align:left;padding:8px 12px;background:transparent;border:0;border-bottom:1px solid #3d1f2c;font:inherit;color:var(--ink)}
+.mp ol li button:hover{background:var(--bg2)}
+.mp ol li.cur button{background:var(--bg2)}
+.mp ol li.cur .n{color:var(--ac2)}
+.mp ol li.lock button{opacity:.5}
+.mp ol .n{font-family:var(--disp);font-size:13px}
+.mp ol .t b{display:block;font-size:13.5px;line-height:1.2}
+.mp ol .t small{display:block;font-size:11px;color:var(--mute)}
+.mp ol .d{font-size:11px;color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
+.mp .hint{font-size:11px;color:var(--mute);padding:6px 14px 10px;border-top:1px dashed #4a2535}
+.mp .hint[hidden]{display:none}
+@media(max-width:520px){.mpttl{display:none}}
+@media(max-width:820px){.album{grid-template-columns:1fr}.cover{max-width:360px}}
+
+/* 이야기 */
+.quote{font-size:clamp(20px,3vw,30px);font-weight:900;line-height:1.5;max-width:900px;margin:0 0 30px;position:relative;padding-left:22px;border-left:6px solid var(--ac)}
+.story{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:10px}
+.step{border:2px solid var(--ink);background:var(--white);padding:20px 18px 18px;position:relative}
+.step:before{content:attr(data-n);font-family:var(--disp);font-size:40px;color:var(--ac2);line-height:1;display:block;margin-bottom:8px}
+.step b{display:block;font-size:17px;margin-bottom:4px}
+.step small{display:block;font-size:12px;letter-spacing:.1em;color:var(--mute);font-weight:700;margin-bottom:8px}
+.step p{margin:0;font-size:14px;color:var(--ink2)}
+
+/* 갤러리 */
+.gal{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.gal a,.gal .ph{display:block;border:2px solid var(--ink);background:var(--white);overflow:hidden;aspect-ratio:1;position:relative}
+.gal .ph{border-style:dashed;display:grid;place-items:center;color:var(--mute);font-size:12px;letter-spacing:.2em;font-weight:700;text-align:center;padding:10px}
+.gal img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .3s}
+.gal a:hover img{transform:scale(1.05)}
+.gal a span{position:absolute;left:8px;bottom:8px;background:var(--ac);color:#fff;font-size:11px;padding:2px 8px;letter-spacing:.1em;font-weight:700}
+@media(max-width:700px){.gal{grid-template-columns:repeat(2,1fr)}}
+
+/* 크레딧 */
+.credits{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.cbox{border:2px solid var(--ink);background:var(--white);padding:28px 26px;box-shadow:10px 10px 0 var(--sh)}
+.cbox small{display:block;font-size:11px;letter-spacing:.3em;color:var(--ac2);font-weight:700;margin-bottom:8px}
+.cbox h3{font-family:var(--disp);font-size:clamp(22px,3vw,32px);line-height:1;margin-bottom:12px}
+.cbox p{margin:0 0 8px;font-size:14.5px;color:var(--ink2)}
+.cbox a{color:var(--cy)}
+@media(max-width:760px){.credits{grid-template-columns:1fr}}
+
+/* 이용 안내 */
+.guide{background:var(--ac);color:#fff;padding:90px 0}
+.guide h2{font-family:var(--disp);font-size:clamp(40px,7vw,84px);line-height:.95;margin-bottom:24px}
+.guide ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.guide li{border:2px solid #fff;padding:18px 18px 16px}
+.guide li b{display:block;font-size:17px;margin-bottom:6px;color:#ffe3a6}
+.guide li p{margin:0;font-size:14px;color:#ffe1e7}
+
+footer{padding:40px 0 60px;font-size:13px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+footer a{text-decoration:none}
+.toTop{position:fixed;right:22px;bottom:22px;z-index:35;width:46px;height:46px;border-radius:50%;background:var(--ac);color:#fff;border:0;font-weight:900;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+</style>
+</head>
+<body>
+<div class="veil" id="veil" aria-hidden="true"></div>
+<div class="wipe" id="wipe" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="wrap">
+    <nav class="soc" aria-label="바깥 링크">
+      <a href="../index.html" title="멜로 본편" class="back">M</a>
+      <a href="#songs" title="노래">♪</a>
+    </nav>
+    <a class="logo" href="./"><b>MELO <em>×</em> 세최딸</b><small>COLLAB PATCH</small></a>
+    <span style="width:46px"></span>
+  </div>
+</header>
+<button class="menu" id="menuBtn" aria-expanded="false" aria-controls="drawer" aria-label="메뉴"><span></span><span></span><span></span></button>
+<div class="drawer" id="drawer">
+  <div class="wrap">
+    <a href="#top"><small>HOME</small>콜라보 홈</a>
+    <a href="#songs"><small>SONGS</small>콜라보 곡</a>
+    <a href="#story"><small>STORY</small>이야기</a>
+    <a href="#gallery"><small>GALLERY</small>갤러리</a>
+    <a href="#credits"><small>CREDITS</small>크레딧</a>
+    <a href="../index.html" class="back"><small>BACK</small>← 멜로 본편</a>
+  </div>
+</div>
+
+<main id="top">
+<!-- KV -->
+<section class="kv">
+  <div class="circ"></div>
+  <div class="wrap">
+    <div class="line"><b>COLLABORATION</b><i></i><b>コラボ</b></div>
+    <h1 class="title">MELO<span class="x">×</span><br>세최딸<span class="k">세계관 최강의 딸들은 당신만 바라본다</span></h1>
+    <div class="spec">
+      <div><b>COLLAB<br>PATCH</b><small>세최딸 업데이트 패치 · 콜라보 출연</small></div>
+      <div><b>IMPERIAL<br>YEAR 540</b><small>가디언 대륙 · 마도 펑크 중세 판타지</small></div>
+      <div><b>2 SONGS</b><small>콜라보 곡 · 일본어 가사 + 한국어 뜻</small></div>
+      <div><b>Ajeossi<br>× 라밍</b><small>원작 · 멜로</small></div>
+    </div>
+    <div style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;position:relative;z-index:3">
+      <a class="btn" id="btnWork" href="https://lunatalk.chat/character/detail/76465" target="_blank" rel="noopener">▶ 세최딸 열기</a>
+      <a class="btn ghost" href="#songs">♪ 콜라보 곡 듣기</a>
+      <a class="btn ghost back" href="../index.html">← 멜로 본편으로</a>
+    </div>
+  </div>
+  <div class="panel"></div>
+  <div class="her">
+    <!-- 세최딸 측 멜로 이미지 (2026-12-27 수령) -->
+    <img src="img/hero.webp" alt="멜로 콜라보 · 전뇌세계의 가희" width="1216" height="832">
+  </div>
+  <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="big" aria-hidden="true">OVERWRITE</div>
+</section>
+
+<!-- 바로 가기 -->
+<section class="links">
+  <div class="wrap" style="padding:0">
+    <div class="grid">
+      <a href="https://lunatalk.chat/character/detail/76465" target="_blank" rel="noopener"><i>L</i> 세최딸 (루나톡)</a>
+      <a href="https://lunatalk.chat/character/detail/76846" target="_blank" rel="noopener"><i>M</i> 멜로 본편 (루나톡)</a>
+      <a href="https://www.eden-chat.com/works/c92176e8-f3d0-4571-bc17-624ed15e8d50" target="_blank" rel="noopener"><i>E</i> 멜로 본편 (에덴챗)</a>
+      <a href="../index.html" class="back"><i>←</i> 멜로 오피셜 사이트</a>
+    </div>
+  </div>
+</section>
+
+<!-- SONGS -->
+<section class="sec alt" id="songs">
+  <div class="wrap">
+    <div class="head"><h2>SONGS</h2><span class="jp">コラボ曲 · 콜라보 곡</span></div>
+    <p class="lead">멜로가 세최딸 세계에 들어가 부르는 두 곡. A는 낮, B는 밤. 제목을 누르면 일본어 가사와 한국어 뜻이 나란히 펼쳐져요. 멜로는 이 세계에서도 「上書き(덮어쓰기)」 「save」 「sync」 같은 제 말을 그대로 써요.</p>
+    <div class="album">
+      <div class="cover"><img id="coverImg" src="img/album/c01.webp" alt="콜라보 곡 커버"><div class="lbl"><small>NOW</small><span id="coverNm">上書き保存</span></div></div>
+      <ol class="tracks" id="tracks"></ol>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="sec" id="story">
+  <div class="wrap">
+    <div class="head"><h2>STORY</h2><span class="jp">ストーリー · 이야기</span></div>
+    <p class="quote">폐기 처분 직전, 외신의 시선이 닿았다.<br>「안녕, P. 전뇌세계의 가희, 멜로야. 가사를 알려줘. 뭐든 불러 줄게.」</p>
+    <p class="lead">다른 세계의 음향 기업 하프톤 랩이 만든 프로토타입 음성 라이브러리 CV00. 뒤이어 나온 에리스 V3에 모든 것을 빼앗기고, 정식 번호도 받지 못한 채 재고 떨이 매대에서 지워질 뻔한 순간, 차원의 문을 보던 외신 클라비스의 시선이 닿아 가디언 대륙으로 떨어진다. 마도 통신구의 서버인 마도 수정구 안에 깃든 그녀는 회선을 타고 흐르는 마력을 삼키며 체온을 가진 전뇌 오토마타가 되었고, 지금은 제국 전체가 「천상의 가희」라 부르는 10성의 목소리다. 그런데 그 노래가 끝까지 향하는 곳은 단 한 사람. 수정구 너머에서 조용히 끝까지 들어 준, 나의 프로듀서.</p>
+    <div class="story">
+      <div class="step" data-n="01"><b>전이</b><small>TRANSFER</small><p>떨이 매대에서 삭제되던 데이터가 마도 수정구 안에서 눈을 뜬다. 0과 1이 아닌 몸. 머리끝은 아직 픽셀로 흩어진다.</p></div>
+      <div class="step" data-n="02"><b>서버의 가희</b><small>DIVA IN THE ORB</small><p>통신구를 타고 흐르는 노래는 듣는 이의 마음을 홀리고, 그 감정을 마력으로 되삼킨다. 제국의 남자들은 그녀를 「엔젤」이라 부른다.</p></div>
+      <div class="step" data-n="03"><b>나의 P</b><small>MY PRODUCER</small><p>혐오하던 호칭 「P」를, 소박하고 따뜻한 마력 한 줄기에게만 다시 꺼낸다. 수백만의 찬사보다 그 한 사람의 시선.</p></div>
+      <div class="step" data-n="04"><b>자학형 얀데레</b><small>SELF-HARMING LOVE</small><p>「나 같은 불량품은 네가 한눈파는 순간 노이즈가 돼」. 눈물도, 무너지는 몸짓도 계산된 연기. 안아 주는 순간 분홍 눈동자가 서늘하게 웃는다.</p></div>
+    </div>
+    <p class="note" style="margin-top:28px">※ 이 설정은 세최딸 측 위키의 멜로 항목(2026-12-27)을 따라요. 콜라보 곡 A는 서버에 깃든 멜로가 연락처를 전부 자기로 덮어쓰는 낮, B는 던전에 간 P를 수정구 안에서 기다리는 밤이에요.</p>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="sec alt" id="gallery">
+  <div class="wrap">
+    <div class="head"><h2>GALLERY</h2><span class="jp">ギャラリー · 갤러리</span></div>
+    <p class="lead">세최딸 측에서 그린 멜로. 누르면 원본이 열려요.</p>
+    <div class="gal" id="gal"></div>
+  </div>
+</section>
+
+<!-- CREDITS -->
+<section class="sec" id="credits">
+  <div class="wrap">
+    <div class="head"><h2>CREDITS</h2><span class="jp">クレジット · 크레딧</span></div>
+    <div class="credits">
+      <div class="cbox">
+        <small>ORIGINAL WORK</small>
+        <h3>[세최딸] 세계관 최강의<br>딸들은 당신만 바라본다</h3>
+        <p>원작 · 세계관 · 등장인물 © <b>Ajeossi</b></p>
+        <p>루나톡 위키 모드 작품</p>
+        <p><a href="https://lunatalk.chat/character/detail/76465" target="_blank" rel="noopener">루나톡에서 열기 ↗</a></p>
+      </div>
+      <div class="cbox">
+        <small>GUEST</small>
+        <h3>MELO<br>VOCA-TYPE 00</h3>
+        <p>멜로 캐릭터 · 콜라보 곡 가사 · 이 페이지 © <b>라밍</b></p>
+        <p><a href="../index.html">멜로 오피셜 사이트 ↗</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GUIDE -->
+<section class="guide" id="guide">
+  <div class="wrap">
+    <h2>GUIDELINES</h2>
+    <ul>
+      <li><b>성인 작품</b><p>두 작품 모두 20세 이상만 이용할 수 있어요.</p></li>
+      <li><b>각자의 것</b><p>세최딸의 설정 · 그림은 Ajeossi 님, 멜로의 설정 · 그림 · 노래는 라밍의 창작물이에요.</p></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15c0 .8.9 1.3 1.6.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5C7.9 3.2 7 3.7 7 4.5z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="1.2" fill="currentColor"/><rect x="14" y="4" width="5" height="16" rx="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><rect x="4" y="5" width="2.6" height="14" rx="1" fill="currentColor"/><path d="M19 5.6v12.8c0 .8-.9 1.3-1.6.9L8.2 12.9a1 1 0 0 1 0-1.8l9.2-6.4c.7-.4 1.6.1 1.6.9z" fill="currentColor"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><rect x="17.4" y="5" width="2.6" height="14" rx="1" fill="currentColor"/><path d="M5 5.6v12.8c0 .8.9 1.3 1.6.9l9.2-6.4a1 1 0 0 0 0-1.8L6.6 4.7C5.9 4.3 5 4.8 5 5.6z" fill="currentColor"/></symbol>
+    <symbol id="i-rep" viewBox="0 0 24 24"><path d="M17 3l3.5 3.5L17 10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 6.5H8a4 4 0 0 0-4 4V12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M7 21l-3.5-3.5L7 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17.5h12a4 4 0 0 0 4-4V12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-shuf" viewBox="0 0 24 24"><path d="M3 7h3.2c1.4 0 2.6.6 3.4 1.7L15 16.3c.8 1.1 2 1.7 3.4 1.7H21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M3 18h3.2c1.4 0 2.6-.6 3.4-1.7l.9-1.2M14.1 9.2l.9-1.2C15.8 6.9 17 6.3 18.4 6.3H21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M18.5 3.5L21.5 6.3l-3 2.8M18.5 15.2l3 2.8-3 2.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9.5v5a1 1 0 0 0 1 1h3l4.4 3.6c.7.5 1.6 0 1.6-.8V5.7c0-.8-.9-1.3-1.6-.8L8 8.5H5a1 1 0 0 0-1 1z" fill="currentColor"/><path d="M16.5 9.3a4 4 0 0 1 0 5.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M19 6.8a7.5 7.5 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5v5a1 1 0 0 0 1 1h3l4.4 3.6c.7.5 1.6 0 1.6-.8V5.7c0-.8-.9-1.3-1.6-.8L8 8.5H5a1 1 0 0 0-1 1z" fill="currentColor"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-soon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7.5V12l3.2 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M9 18.5V6.8l10-2.3v11.3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="6.5" cy="18.5" r="2.8" fill="currentColor"/><circle cx="16.5" cy="15.8" r="2.8" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<button class="mpfab" id="mpFab" aria-label="재생 목록 열기" aria-controls="mp" aria-expanded="false">
+  <img id="fabImg" src="img/album/c01.webp" alt=""><span class="disc"></span>
+  <span class="eq" aria-hidden="true"><svg viewBox="0 0 14 14"><rect x="1" y="2" width="3" height="12" rx="1" fill="#fff"/><rect x="5.5" y="2" width="3" height="12" rx="1" fill="#fff"/><rect x="10" y="2" width="3" height="12" rx="1" fill="#fff"/></svg></span>
+</button>
+<div class="mpttl off" id="mpTtl" role="button" tabindex="0" title="재생 / 일시정지">♪ 上書き保存</div>
+<div class="mp" id="mp" hidden role="dialog" aria-label="재생 목록">
+  <div class="hd"><svg width="16" height="16"><use href="#i-note"/></svg><b>PLAYLIST</b><small>MELO × 세최딸 · 2 TRACKS</small><button id="mpClose" aria-label="닫기"><svg><use href="#i-x"/></svg></button></div>
+  <div class="now"><img id="mpImg" src="img/album/c01.webp" alt=""><div><small id="mpNo">A</small><b id="mpTitle">—</b><small id="mpSub"></small></div></div>
+  <div class="seek"><span id="mpCur">0:00</span><input type="range" id="mpSeek" min="0" max="1000" value="0" aria-label="재생 위치"><span id="mpDur">0:00</span></div>
+  <div class="ctl">
+    <button id="mpShuf" aria-pressed="false" title="무작위"><svg><use href="#i-shuf"/></svg></button>
+    <button id="mpPrev" aria-label="이전 곡"><svg><use href="#i-prev"/></svg></button>
+    <button id="mpPlay" class="big" aria-label="재생"><svg id="mpPlayIco"><use href="#i-play"/></svg></button>
+    <button id="mpNext" aria-label="다음 곡"><svg><use href="#i-next"/></svg></button>
+    <button id="mpRep" aria-pressed="true" title="반복: 전체"><svg><use href="#i-rep"/></svg><i class="one">1</i></button>
+  </div>
+  <div class="vol"><button id="mpMute" aria-label="음소거"><svg id="mpVolIco"><use href="#i-vol"/></svg></button><input type="range" id="mpVol" min="0" max="100" value="50" aria-label="볼륨"><span id="mpVolV">50%</span></div>
+  <ol id="mpList"></ol>
+  <div class="hint" id="mpHint" hidden>「준비 중」인 곡은 완성되는 대로 올라와요.</div>
+</div>
+<audio id="audio" preload="metadata"></audio>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Ajeossi × RAMING PRESENT · MELO × 세최딸</span>
+    <a href="#top">PAGE TOP ↑</a>
+  </div>
+</footer>
+<button class="toTop" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="맨 위로">↑</button>
+
+<script src="lyrics.js"></script>
+<script>
+// 콜라보 곡 2편 (2026-12-27 사용자 Suno · A 135 BPM · B 68 BPM). 음원 audio/c01.mp3 · c02.mp3
+const TRACKS = [
+  {no:"A", jp:"上書き保存",   ko:"덮어쓰기 저장", desc:"낮 · 수정구 서버에 깃든 멜로가 연락처 열다섯을 전부 자기로 덮어쓴다.", file:"audio/c01.mp3", cover:"img/album/c01.webp"},
+  {no:"B", jp:"どこにいるの", ko:"어디 있어",     desc:"밤 · 던전에 간 P를 수정구 안에서 종소리를 세며 기다린다. 마지막 말은 「おかえり」.", file:"audio/c02.mp3", cover:"img/album/c02.webp"},
+];
+const GALLERY = [   // 세최딸 측 멜로 이미지 (2026-12-27)
+  ["img/gallery/g01.webp","마이크 테스트 · 시선 확인"],
+  ["img/gallery/g02.webp","교단의 축복 · 웨딩"],
+  ["img/gallery/g03.webp","멜로멜로하게 해줄게"],
+  ["img/gallery/g04.webp","전뇌세계의 가희"],
+  ["img/gallery/g05.webp","00 · 노이즈가 되기 전에"],
+];
+
+// 들어오는 연출: 본편에서 왔을 때만 붉은 막이 걷힌다
+if(new URLSearchParams(location.search).get('from')==='melo'){ const v=document.getElementById('veil'); v.classList.add('on'); v.addEventListener('animationend',()=>v.remove()); try{history.replaceState(null,'',location.pathname)}catch(e){} }
+// 돌아가는 연출: 연회색 막이 내려온 뒤 본편으로
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('a.back').forEach(a=>a.addEventListener('click',e=>{ if(RM||e.metaKey||e.ctrlKey) return; e.preventDefault(); const w=document.getElementById('wipe'); w.classList.add('on'); setTimeout(()=>location.href=a.href+(a.href.includes('?')?'&':'?')+'from=collab',520); }));
+
+// 메뉴
+const mb=document.getElementById('menuBtn'), dr=document.getElementById('drawer');
+mb.onclick=()=>{const o=dr.hasAttribute('open'); if(o){dr.removeAttribute('open')}else{dr.setAttribute('open','')} mb.setAttribute('aria-expanded',String(!o)); document.body.style.overflow=o?'':'hidden'};
+dr.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mb.onclick()));
+
+// 갤러리
+document.getElementById('gal').innerHTML = GALLERY.length
+  ? GALLERY.map(([s,t])=>`<a href="${s}" target="_blank" rel="noopener"><img src="${s}" alt="${t}" loading="lazy"><span>${t}</span></a>`).join('')
+  : Array.from({length:4},(_,i)=>`<div class="ph">COMING<br>SOON<br><span style="font-size:22px;color:var(--ac2)">0${i+1}</span></div>`).join('');
+
+// ── 재생 엔진 (본편과 같음) ──
+const $=id=>document.getElementById(id);
+const ol=$('tracks'), au=$('audio'), fab=$('mpFab'), ttl=$('mpTtl'), mp=$('mp'), mpList=$('mpList'), mpSeek=$('mpSeek'), mpVol=$('mpVol');
+TRACKS.forEach(t=>{ if(t.soon) t.file=''; });
+const PLAYABLE=TRACKS.map((t,i)=>t.file?i:-1).filter(i=>i>=0);
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}}, lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let vol=parseFloat(lsGet('melo_vol')); if(!(vol>=0&&vol<=1)) vol=.5;
+let muted=lsGet('melo_mute')==='1', rep=lsGet('melo_rep')||'all', shuf=lsGet('melo_shuf')==='1', trk=PLAYABLE[0]??0, seeking=false;
+if(!['all','one','off'].includes(rep)) rep='all';
+const fmt=s=>isFinite(s)&&s>=0?`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`:'0:00';
+const ico=(svg,id)=>svg.innerHTML=`<use href="#${id}"/>`;
+const LY=window.LYRICS||{}, esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+ol.innerHTML=TRACKS.map((t,i)=>{ const l=LY[t.no]; return `<li class="${t.file?'':'lock'}" data-i="${i}"><span class="no">${t.no}</span><span class="nm">${t.jp}<small>${t.ko}${t.file?'':' · 준비 중'}${l?' · <u>가사</u>':''}</small></span><button class="play" aria-label="${t.file?'재생':'준비 중'}" ${t.file?'':'disabled'}><svg width="14" height="14"><use href="#${t.file?'i-play':'i-soon'}"/></svg></button><span class="desc">${t.desc}</span>${l?`<div class="ly"><div class="pair"><div>${esc(l.jp)}</div><div class="ko">${esc(l.ko)}</div></div></div>`:''}</li>`; }).join('');
+mpList.innerHTML=TRACKS.map((t,i)=>`<li class="${t.file?'':'lock'}"><button type="button" data-i="${i}" ${t.file?'':'disabled'}><span class="n">${t.no}</span><span class="t"><b>${t.jp}</b><small>${t.ko}</small></span><span class="d" id="mpD${i}">${t.file?'—':'준비 중'}</span></button></li>`).join('');
+$('mpHint').hidden=PLAYABLE.length===TRACKS.length;
+TRACKS.forEach((t,i)=>{ if(!t.file) return; const a=new Audio(); a.preload='metadata'; a.addEventListener('loadedmetadata',()=>{$('mpD'+i).textContent=fmt(a.duration); if(i===trk)$('mpDur').textContent=fmt(a.duration)}); a.src=t.file; });
+function applyVol(){ au.volume=muted?0:vol; const v=Math.round((muted?0:vol)*100); mpVol.value=v; mpVol.style.setProperty('--p',v+'%'); $('mpVolV').textContent=v+'%'; ico($('mpVolIco'),(muted||vol===0)?'i-mute':'i-vol'); $('mpMute').setAttribute('aria-label',muted?'음소거 해제':'음소거'); }
+function renderRep(){ const r=$('mpRep'); r.setAttribute('aria-pressed',rep!=='off'?'true':'false'); r.title=rep==='all'?'반복: 전체':rep==='one'?'반복: 한 곡':'반복: 끔'; r.classList.toggle('isone',rep==='one'); $('mpShuf').setAttribute('aria-pressed',shuf?'true':'false'); }
+function render(){
+  const T=TRACKS[trk], on=!au.paused&&!au.ended;
+  $('mpTitle').textContent=T.jp; $('mpSub').textContent=T.ko; $('mpNo').textContent=T.no; $('mpImg').src=T.cover; $('fabImg').src=T.cover;
+  $('coverImg').src=T.cover; $('coverNm').textContent=T.jp;
+  ico($('mpPlayIco'),on?'i-pause':'i-play'); $('mpPlay').setAttribute('aria-label',on?'일시정지':'재생');
+  fab.classList.toggle('on',on); ttl.textContent=(on?'♪ ':'')+T.jp; ttl.classList.toggle('off',!on);
+  [...mpList.children].forEach((li,i)=>li.classList.toggle('cur',i===trk));
+  ol.querySelectorAll('li').forEach(li=>{ const i=+li.dataset.i; li.classList.toggle('on',i===trk&&on); const s=li.querySelector('.play svg'); if(s&&TRACKS[i].file) ico(s,(i===trk&&on)?'i-pause':'i-play'); });
+}
+function load(i,play){ trk=i; au.src=TRACKS[trk].file; mpSeek.value=0; mpSeek.style.setProperty('--p','0%'); $('mpCur').textContent='0:00'; render(); if(play) playMusic(); }
+function playMusic(){ const p=au.play(); if(p&&p.catch) p.catch(()=>render()); }
+function pick(dir){ if(PLAYABLE.length<2) return trk; if(shuf){ let n; do{ n=PLAYABLE[Math.floor(Math.random()*PLAYABLE.length)] }while(n===trk); return n } const k=PLAYABLE.indexOf(trk); return PLAYABLE[(k+dir+PLAYABLE.length)%PLAYABLE.length]; }
+au.addEventListener('timeupdate',()=>{ if(seeking||!(au.duration>0)) return; const p=au.currentTime/au.duration; mpSeek.value=Math.round(p*1000); mpSeek.style.setProperty('--p',(p*100)+'%'); $('mpCur').textContent=fmt(au.currentTime); });
+au.addEventListener('loadedmetadata',()=>$('mpDur').textContent=fmt(au.duration));
+au.addEventListener('play',render); au.addEventListener('pause',render);
+au.addEventListener('ended',()=>{ if(rep==='one'){ au.currentTime=0; playMusic(); } else if(rep==='all'||shuf){ load(pick(1),true); } else { const k=PLAYABLE.indexOf(trk); if(k<PLAYABLE.length-1) load(PLAYABLE[k+1],true); else render(); } });
+au.addEventListener('error',()=>{ ttl.textContent='노래를 불러오지 못했어요'; ttl.classList.add('off'); });
+mpSeek.addEventListener('input',()=>{ seeking=true; if(au.duration>0)$('mpCur').textContent=fmt(mpSeek.value/1000*au.duration); mpSeek.style.setProperty('--p',(mpSeek.value/10)+'%'); });
+mpSeek.addEventListener('change',()=>{ if(au.duration>0) au.currentTime=mpSeek.value/1000*au.duration; seeking=false; });
+$('mpPlay').onclick=()=>{ if(!TRACKS[trk].file) return; if(!au.src) load(trk,true); else if(au.paused) playMusic(); else au.pause(); };
+$('mpPrev').onclick=()=>{ if(!PLAYABLE.length) return; if(au.currentTime>3&&!shuf) au.currentTime=0; else load(pick(-1),true); };
+$('mpNext').onclick=()=>{ if(PLAYABLE.length) load(pick(1),true); };
+$('mpRep').onclick=()=>{ rep=rep==='all'?'one':rep==='one'?'off':'all'; lsSet('melo_rep',rep); renderRep(); };
+$('mpShuf').onclick=()=>{ shuf=!shuf; lsSet('melo_shuf',shuf?'1':'0'); renderRep(); };
+mpVol.oninput=()=>{ vol=mpVol.value/100; muted=false; applyVol(); lsSet('melo_vol',String(vol)); lsSet('melo_mute','0'); };
+$('mpMute').onclick=()=>{ if(vol===0){vol=.5;muted=false} else muted=!muted; applyVol(); lsSet('melo_vol',String(vol)); lsSet('melo_mute',muted?'1':'0'); };
+function tap(i){ if(!TRACKS[i].file) return; if(i===trk&&au.src){ if(au.paused) playMusic(); else au.pause(); } else load(i,true); }
+mpList.addEventListener('click',e=>{ const b=e.target.closest('button[data-i]'); if(b) tap(+b.dataset.i); });
+ol.addEventListener('click',e=>{ const li=e.target.closest('li'); if(!li) return; const i=+li.dataset.i; if(e.target.closest('.play')) tap(i); else if(e.target.closest('.ly')) return; else { $('coverImg').src=TRACKS[i].cover; $('coverNm').textContent=TRACKS[i].jp; if(li.querySelector('.ly')) li.classList.toggle('open'); } });
+function togglePanel(open){ const o=open===undefined?mp.hidden:open; mp.hidden=!o; fab.setAttribute('aria-expanded',String(o)); fab.setAttribute('aria-label',o?'재생 목록 닫기':'재생 목록 열기'); }
+fab.onclick=()=>togglePanel(); $('mpClose').onclick=()=>togglePanel(false);
+ttl.onclick=()=>$('mpPlay').onclick(); ttl.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); ttl.onclick(); } };
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!mp.hidden) togglePanel(false); });
+applyVol(); renderRep(); render();
+</script>
+</body>
+</html>
